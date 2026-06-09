@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Review Queue</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px}</style>
+</head>
+<body>
+  <h1>Review Queue - Tenant <span th:text="${tenantId}"></span></h1>
+  <table>
+    <thead><tr><th>Document</th><th>Confidence</th><th>Extracted</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr th:each="item : ${items}">
+        <td th:text="${item.documentId}"></td>
+        <td th:text="${item.confidenceScore}"></td>
+        <td th:text="${item.extractedData}"></td>
+        <td>
+          <form th:action="@{'/api/' + ${tenantId} + '/reviews/' + ${item.documentId} + '/approve'}" method="post" style="display:inline">
+            <button type="submit">Approve</button>
+          </form>
+          <form th:action="@{'/api/' + ${tenantId} + '/reviews/' + ${item.documentId} + '/reject'}" method="post" style="display:inline">
+            <input name="reason" placeholder="reason" />
+            <button type="submit">Reject</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

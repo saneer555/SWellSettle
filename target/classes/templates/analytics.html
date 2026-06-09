@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>canvas{max-width:800px}</style>
+</head>
+<body>
+<h1>Analytics Dashboard (Starter: 7-day)</h1>
+<p>Tenant: <span th:text="${tenantId}"></span></p>
+<canvas id="chart"></canvas>
+<script>
+const tenant = /*[[${tenantId}]]*/ '00000000-0000-0000-0000-000000000001';
+async function load(){
+  const resp = await fetch('/analytics/data/'+tenant+'/7');
+  const data = await resp.json();
+  const labels = data.map(d => d.metricDate);
+  const processed = data.map(d => d.processedCount);
+  const review = data.map(d => d.reviewCount);
+  const failed = data.map(d => d.failedCount);
+  new Chart(document.getElementById('chart'),{
+    type:'line',
+    data:{labels:labels,datasets:[{label:'Processed',data:processed,borderColor:'green'},{label:'Review',data:review,borderColor:'orange'},{label:'Failed',data:failed,borderColor:'red'}]}
+  });
+}
+load();
+</script>
+</body>
+</html>

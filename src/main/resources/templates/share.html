@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Shared Document</title></head>
+<body>
+  <h1>Shared Document</h1>
+  <p>Document: <span th:text="${documentId}"></span></p>
+  <a th:href="@{'/s/' + ${token} + '/download'}">Download PDF</a>
+</body>
+</html>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Shared Document</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<h1>Shared Document</h1>
+<div th:if="${share}">
+    <p>Document ID: <span th:text="${share.documentId}"></span></p>
+    <p>Tenant: <span th:text="${share.tenantId}"></span></p>
+    <div th:if="${state != null}">
+        <p>Processing Step: <span th:text="${state.processingStep}"></span></p>
+        <p th:if="${state.generatedFilePath != null}"><a th:href="@{'/s/' + ${share.token} + '/download'}">Download PDF</a></p>
+    </div>
+    <div th:if="${state == null}">Document not found.</div>
+</div>
+<div th:if="${share == null}">Share link not found.</div>
+</body>
+</html>

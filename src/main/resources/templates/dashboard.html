@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>ForwardOS - Orchestrator Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<h1>ForwardOS Orchestrator (Demo)</h1>
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="tenantId" th:value="${tenantId}" />
+    <input type="file" name="file" required />
+    <button type="submit">Upload</button>
+    <div th:if="${uploadedId}">Uploaded document: <span th:text="${uploadedId}"></span></div>
+</form>
+
+<div id="list"></div>
+
+<script>
+const tenant = /*[[${tenantId}]]*/ '00000000-0000-0000-0000-000000000001';
+async function refresh(){
+  const resp = await fetch('/api/'+tenant+'/documents');
+  const data = await resp.json();
+  let html = '<table border="1"><tr><th>Document</th><th>Step</th><th>Confidence</th><th>Updated</th></tr>';
+  data.forEach(d => {
+    html += `<tr><td>${d.documentId}</td><td>${d.processingStep}</td><td>${d.confidenceScore||''}</td><td>${d.updatedAt||d.createdAt}</td></tr>`
+  });
+  html += '</table>';
+  document.getElementById('list').innerHTML = html;
+}
+setInterval(refresh,2000);
+refresh();
+</script>
+</body>
+</html>
